@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Mbali 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #ffe4ec;
+      --bg-2: #fff0f5;
+      --bg-3: #ffd6e7;
+      --pink-main: #ff7aa2;
+      --pink-dark: #e05780;
+      --pink-soft: #ffb3c6;
+      --cream: #fff9fb;
+      --text: #5a3743;
+      --text-light: #8a5e6d;
+      --shadow: 0 12px 30px rgba(224, 87, 128, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      background-size: 300% 300%;
+      animation: bgShift 14s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Minecraft Pixel Hearts */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .mc-heart {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      filter: drop-shadow(0 2px 4px rgba(224,87,128,0.2));
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.85) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-110vh) scale(1.1) rotate(12deg); opacity: 0; }
+    }
+
+    /* Music Pill */
+    .music-pill {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(255, 249, 251, 0.9);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--pink-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(224, 87, 128, 0.15);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+
+    .music-btn {
+      background: var(--pink-main);
+      color: white;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .music-btn:hover {
+      background: var(--pink-dark);
+      transform: scale(1.08);
+    }
+
+    /* Hidden YouTube Audio Player */
+    #yt-player-wrap {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 249, 251, 0.94);
+      backdrop-filter: blur(10px);
+      border: 3px solid #ffc2d4;
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+
+    h1, h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--pink-dark);
+      font-weight: 600;
+    }
+
+    .subtitle {
+      color: var(--text-light);
+      font-size: 1rem;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #ffe0ea;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      border: 1px solid #ffc2d4;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9ebb, #ff7aa2);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: #ffe5ee;
+      color: var(--pink-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.38rem;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.35;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      border: 2px solid #ffc2d4;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 4px rgba(255, 122, 162, 0.18);
+    }
+
+    .btn {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #ff8fab, #ff6b98);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255, 107, 152, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(255, 107, 152, 0.45);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #ffe5ee;
+      color: var(--pink-dark);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: #ffd1e0;
+      box-shadow: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Envelope Reveal */
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 10px 0;
+    }
+
+    .envelope-hint {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 280px;
+      height: 185px;
+      cursor: pointer;
+      margin: 12px auto 6px;
+      perspective: 800px;
+    }
+
+    .envelope-body {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffb3c6;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(224, 87, 128, 0.25);
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .envelope-body::before,
+    .envelope-body::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+
+    .envelope-body::before {
+      left: 0;
+      border-width: 92px 0 93px 140px;
+      border-color: transparent transparent transparent #ff9ebb;
+    }
+
+    .envelope-body::after {
+      right: 0;
+      border-width: 92px 140px 93px 0;
+      border-color: transparent #ff9ebb transparent transparent;
+    }
+
+    .envelope-bottom-flap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 140px 98px 140px;
+      border-color: transparent transparent #ffc2d4 transparent;
+      z-index: 3;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 102px 140px 0 140px;
+      border-color: #ff8fab transparent transparent transparent;
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    /* Revealed Letter Paper */
+    .letter-card {
+      background: #fffdfb;
+      border: 2px dashed #ff9ebb;
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-top: 8px;
+      box-shadow: 0 8px 20px rgba(224, 87, 128, 0.12);
+      animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      text-align: center;
+    }
+
+    .letter-card p {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Finale Battery */
+    .finale-title {
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+    }
+
+    .battery-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 18px auto;
+      transition: transform 0.4s ease;
+    }
+
+    .battery-shell {
+      position: relative;
+      width: 240px;
+      height: 82px;
+      border: 5px solid var(--pink-dark);
+      border-radius: 18px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(224, 87, 128, 0.22);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .battery-cap {
+      width: 12px;
+      height: 32px;
+      background: var(--pink-dark);
+      border-radius: 0 8px 8px 0;
+      transition: all 0.4s ease;
+    }
+
+    .battery-liquid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9ebb, #ff5d8f, #ff85a1);
+      transition: width 0.08s linear;
+      overflow: hidden;
+    }
+
+    .battery-liquid::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.22) 0px,
+        rgba(255,255,255,0.22) 12px,
+        transparent 12px,
+        transparent 24px
+      );
+      animation: liquidMove 1.4s linear infinite;
+    }
+
+    @keyframes liquidMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(34px); }
+    }
+
+    .battery-percent {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #4a1c2d;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
+    }
+
+    .crack-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .battery-wrap.shake {
+      animation: shakeHard 0.55s ease-in-out;
+    }
+
+    @keyframes shakeHard {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      15% { transform: translateX(-8px) rotate(-3deg); }
+      30% { transform: translateX(8px) rotate(3deg); }
+      45% { transform: translateX(-10px) rotate(-4deg); }
+      60% { transform: translateX(10px) rotate(4deg); }
+      75% { transform: translateX(-6px) rotate(-2deg); }
+    }
+
+    .battery-wrap.broken {
+      transform: scale(0.92) rotate(-6deg);
+      opacity: 0.45;
+      filter: grayscale(0.25);
+    }
+
+    .battery-wrap.broken .crack-overlay {
+      opacity: 1;
+    }
+
+    .jk-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      color: var(--pink-dark);
+      margin: 14px 0;
+      animation: popIn 0.4s ease forwards;
+    }
+
+    /* Giant Overcharged Battery */
+    .battery-wrap.mega .battery-shell {
+      width: min(360px, 78vw);
+      height: 108px;
+      border-width: 6px;
+      border-color: #d6336c;
+      box-shadow: 0 0 32px rgba(255, 93, 143, 0.65);
+    }
+
+    .battery-wrap.mega .battery-cap {
+      width: 16px;
+      height: 44px;
+      background: #d6336c;
+    }
+
+    .battery-wrap.mega .battery-percent {
+      font-size: 2.2rem;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(150, 20, 65, 0.65);
+    }
+
+    .copy-feedback {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Minecraft Pixel Hearts -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Music Control Pill -->
+  <div class="music-pill">
+    <button class="music-btn" id="musicToggle" title="Play / Pause">▶</button>
+    <span>Come Back • The Five Stairsteps</span>
+  </div>
+
+  <!-- Hidden YouTube Player for "Come Back - Buddha Remastered" -->
+  <div id="yt-player-wrap">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Main Interactive Card -->
+  <div class="card" id="mainCard">
+    <!-- Welcome Screen -->
+    <div id="screen-welcome">
+      <div style="margin-bottom: 14px;" id="welcomeHeart"></div>
+      <h1>Hii Mbali 💕</h1>
+      <p class="subtitle">
+        I made a little cozy corner just for you.<br>
+        Just a few cute questions… and a few little envelopes I wanted to give you.
+      </p>
+      <p style="font-size:0.82rem; color:#b07589; margin-top:10px;">
+        (Turn your volume up a tiny bit 🎵)
+      </p>
+      <button class="btn" id="startBtn">Open it 💌</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="screen-quiz" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="step-badge" id="stepBadge">Question 1 of 9</div>
+      <div class="question-text" id="questionText"></div>
+      <textarea id="answerInput" placeholder="Type your answer here..."></textarea>
+      <div>
+        <button class="btn" id="nextToEnvelopeBtn">Next 💗</button>
+      </div>
+    </div>
+
+    <!-- Envelope Confession Screen -->
+    <div id="screen-envelope" class="hidden">
+      <div class="envelope-stage">
+        <div class="envelope-hint" id="envelopeHint">Tap the envelope to open it 💌</div>
+        <div class="envelope-wrapper" id="envelopeBox">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body"></div>
+          <div class="envelope-bottom-flap"></div>
+          <div class="wax-seal" id="waxSeal"></div>
+        </div>
+
+        <div class="letter-card hidden" id="letterCard">
+          <p id="confessionText"></p>
+          <button class="btn" id="continueBtn">Next Question →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finale Battery Screen -->
+    <div id="screen-finale" class="hidden">
+      <h2 class="finale-title">I think I like you this much :</h2>
+
+      <!-- First Battery (Stops at 80% & Breaks) -->
+      <div class="battery-wrap" id="batteryFirst">
+        <div class="battery-shell">
+          <div class="battery-liquid" id="liquidFirst"></div>
+          <div class="battery-percent" id="percentFirst">0%</div>
+          <svg class="crack-overlay" viewBox="0 0 240 82" fill="none">
+            <path d="M115 0 L102 28 L128 38 L108 62 L122 82" stroke="#5a1830" stroke-width="4" stroke-linecap="round"/>
+            <path d="M102 28 L72 34 M128 38 L165 24 M108 62 L82 68" stroke="#5a1830" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="battery-cap"></div>
+      </div>
+
+      <div class="jk-text hidden" id="jkText">just kidding...</div>
+
+      <!-- Second Mega Battery (Loads to 6 7000%) -->
+      <div class="battery-wrap mega hidden" id="batteryMega">
+        <div class="battery-shell">
+          <div class="battery-liquid" id="liquidMega"></div>
+          <div class="battery-percent" id="percentMega">0%</div>
+        </div>
+        <div class="battery-cap"></div>
+      </div>
+
+      <div class="hidden" id="finaleActions">
+        <p class="subtitle" style="margin-top:16px;">
+          Thank you for reading all of that 💕
+        </p>
+        <button class="btn" id="copyAnswersBtn">Copy My Answers to Send Back 📋</button>
+        <div class="copy-feedback" id="copyFeedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Minecraft Pixel Heart SVG Generator ---
+    function createMcHeartSVG(size = 24, fill = '#ff4d79', shade = '#d92659') {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 9 8" xmlns="http://www.w3.org/2000/svg" style="shape-rendering: crispEdges;">
+          <path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1V0z" fill="#3a1724"/>
+          <path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1V1z" fill="${fill}"/>
+          <rect x="2" y="2" width="1" height="1" fill="#fff0f3"/>
+          <path d="M7 2h1v2H7v1H6v1H5v1H4V6h1V5h1V4h1V2z" fill="${shade}" opacity="0.45"/>
+        </svg>`;
+    }
+
+    // Welcome & Wax Seal Hearts
+    document.getElementById('welcomeHeart').innerHTML = createMcHeartSVG(44, '#ff5d8f', '#c9184a');
+    document.getElementById('waxSeal').innerHTML = createMcHeartSVG(30, '#ff4d79', '#b5174c');
+
+    // Background Floating Minecraft Hearts
+    const heartsBg = document.getElementById('heartsBg');
+    const heartColors = ['#ff5d8f', '#ff8fab', '#ffb3c6', '#e05780'];
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement('div');
+      h.className = 'mc-heart';
+      const size = 16 + Math.random() * 20;
+      const color = heartColors[i % heartColors.length];
+      h.innerHTML = createMcHeartSVG(size, color, '#b5174c');
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = (9 + Math.random() * 10) + 's';
+      h.style.animationDelay = (-Math.random() * 15) + 's';
+      heartsBg.appendChild(h);
+    }
+
+    function burstHearts() {
+      for (let i = 0; i < 20; i++) {
+        const h = document.createElement('div');
+        h.className = 'mc-heart';
+        h.innerHTML = createMcHeartSVG(22 + Math.random() * 16, '#ff4d79', '#b5174c');
+        h.style.left = (20 + Math.random() * 60) + 'vw';
+        h.style.bottom = '20vh';
+        h.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+        heartsBg.appendChild(h);
+        setTimeout(() => h.remove(), 4200);
+      }
+    }
+
+    // --- YouTube Music IFrame API ("Come Back - Buddha Remastered" by The Five Stairsteps) ---
+    let player;
+    let isPlaying = false;
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    window.onYouTubeIframeAPIReady = function() {
+      player = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: 'T3S5K4xK8xE', // The Five Stairsteps - Come Back
+        playerVars: {
+          autoplay: 0,
+          loop: 1,
+          playlist: 'T3S5K4xK8xE',
+          controls: 0
+        }
+      });
+    };
+
+    const musicToggle = document.getElementById('musicToggle');
+    function playMusic() {
+      if (player && typeof player.playVideo === 'function') {
+        player.playVideo();
+        isPlaying = true;
+        musicToggle.textContent = '⏸';
+      }
+    }
+    musicToggle.addEventListener('click', () => {
+      if (!player || typeof player.playVideo !== 'function') return;
+      if (isPlaying) {
+        player.pauseVideo();
+        isPlaying = false;
+        musicToggle.textContent = '▶';
+      } else {
+        playMusic();
+      }
+    });
+
+    // --- Questions & Your Exact Confessions ---
+    const steps = [
+      {
+        q: "First off, what's your favorite movie or show right now? 🎬",
+        c: `you looked really cute when you were laughing at the thought of me being bald that was probably the first time I saw you burst out in laughter so much . I may have seemed annoyed but I enjoyed it ....lowk`
+      },
+      {
+        q: "Be honest… who's actually your favorite anime character? 👀",
+        c: `idk abt others but lowk to me your most noticeable features are your doe eyes and the mole on the right side of your nose`
+      },
+      {
+        q: "What's something fun you've been wanting to do or try out lately? ✨",
+        c: `alot of times when I act cringed out by smt you do ,that's technically when I find it cringe but in a good way .`
+      },
+      {
+        q: "When did you first really discover music (or get obsessed with it)? 🎧",
+        c: `the times where you felt like I ignored you ....I was genuinely scared to talk to you (dw you're not scary mbali 😭 I promise ) -or sometimes I didn't know what to say and then when you leave then I'd regret that I didn't talk to you .`
+      },
+      {
+        q: "What's a random little thing that always puts you in a good mood? 🌸",
+        c: `I just like how you're so free and don't really care about what people think about you -well atleast half of the time .`
+      },
+      {
+        q: "What's your ultimate comfort snack or drink? 🍓",
+        c: `and I know you kinda get upset when someone is afraid to tell you something or they leave you with cliffhangers -I think I'm a prime example ..my bad . I feel like you wanna be that person that anyone can talk to you or open up to about anything ...I think you already are so ...`
+      },
+      {
+        q: "If we had a completely free day with no rules, what would we do? ☁️",
+        c: `ever since you entered dk you've gone through so much and yet your still so bright and bubbly . I'm genuinely glad all of that didn't change you 💕`
+      },
+      {
+        q: "What's one random hobby or topic you could talk about for hours? 💬",
+        c: `pretty random but tbh ,I really like ryuk from deathnote ,at first I thought he was creepy but I really liked him`
+      },
+      {
+        q: "Last one… what's been your favorite memory from this year? 🌟",
+        c: `one of the things that made this year memorable is that I met you ...`
+      }
+    ];
+
+    let currentIndex = 0;
+    const answers = [];
+
+    const screenWelcome = document.getElementById('screen-welcome');
+    const screenQuiz = document.getElementById('screen-quiz');
+    const screenEnvelope = document.getElementById('screen-envelope');
+    const screenFinale = document.getElementById('screen-finale');
+
+    const progressBar = document.getElementById('progressBar');
+    const stepBadge = document.getElementById('stepBadge');
+    const questionText = document.getElementById('questionText');
+    const answerInput = document.getElementById('answerInput');
+
+    const envelopeBox = document.getElementById('envelopeBox');
+    const envelopeHint = document.getElementById('envelopeHint');
+    const letterCard = document.getElementById('letterCard');
+    const confessionText = document.getElementById('confessionText');
+    const continueBtn = document.getElementById('continueBtn');
+
+    function loadQuestion() {
+      const s = steps[currentIndex];
+      progressBar.style.width = ((currentIndex) / steps.length) * 100 + '%';
+      stepBadge.textContent = `Question ${currentIndex + 1} of ${steps.length}`;
+      questionText.textContent = s.q;
+      answerInput.value = '';
+      screenEnvelope.classList.add('hidden');
+      screenQuiz.classList.remove('hidden');
+      answerInput.focus();
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      playMusic();
+      screenWelcome.classList.add('hidden');
+      loadQuestion();
+    });
+
+    document.getElementById('nextToEnvelopeBtn').addEventListener('click', () => {
+      const val = answerInput.value.trim() || "(kept it a secret 🤭)";
+      answers.push({ q: steps[currentIndex].q, a: val });
+
+      // Show envelope
+      screenQuiz.classList.add('hidden');
+      screenEnvelope.classList.remove('hidden');
+      envelopeBox.classList.remove('open');
+      letterCard.classList.add('hidden');
+      envelopeHint.classList.remove('hidden');
+      confessionText.textContent = steps[currentIndex].c;
+      continueBtn.textContent = (currentIndex === steps.length - 1)
+        ? "One last thing… 💕"
+        : "Next Question →";
+    });
+
+    envelopeBox.addEventListener('click', () => {
+      if (envelopeBox.classList.contains('open')) return;
+      envelopeBox.classList.add('open');
+      envelopeHint.classList.add('hidden');
+      setTimeout(() => {
+        letterCard.classList.remove('hidden');
+      }, 380);
+    });
+
+    continueBtn.addEventListener('click', () => {
+      currentIndex++;
+      if (currentIndex < steps.length) {
+        loadQuestion();
+      } else {
+        startFinale();
+      }
+    });
+
+    // --- Finale Battery Animation: 80% -> Break -> "just kidding" -> 6 7000% ---
+    function startFinale() {
+      screenEnvelope.classList.add('hidden');
+      screenFinale.classList.remove('hidden');
+
+      const liquidFirst = document.getElementById('liquidFirst');
+      const percentFirst = document.getElementById('percentFirst');
+      const batteryFirst = document.getElementById('batteryFirst');
+      const jkText = document.getElementById('jkText');
+      const batteryMega = document.getElementById('batteryMega');
+      const liquidMega = document.getElementById('liquidMega');
+      const percentMega = document.getElementById('percentMega');
+      const finaleActions = document.getElementById('finaleActions');
+
+      let p1 = 0;
+      const timer1 = setInterval(() => {
+        p1 += 2;
+        if (p1 > 80) p1 = 80;
+        liquidFirst.style.width = p1 + '%';
+        percentFirst.textContent = p1 + '%';
+
+        if (p1 === 80) {
+          clearInterval(timer1);
+          setTimeout(() => {
+            batteryFirst.classList.add('shake');
+            setTimeout(() => {
+              batteryFirst.classList.remove('shake');
+              batteryFirst.classList.add('broken');
+              jkText.classList.remove('hidden');
+
+              setTimeout(() => {
+                batteryMega.classList.remove('hidden');
+                let p2 = 0;
+                const target = 67000;
+                const timer2 = setInterval(() => {
+                  p2 += Math.ceil(target / 55);
+                  if (p2 >= target) {
+                    p2 = target;
+                    clearInterval(timer2);
+                    percentMega.textContent = "6 7000%";
+                    liquidMega.style.width = "100%";
+                    burstHearts();
+                    setTimeout(() => {
+                      finaleActions.classList.remove('hidden');
+                    }, 500);
+                  } else {
+                    const formatted = p2.toString().replace(/\B(?=(\d{4})+(?!\d))/g, " ");
+                    percentMega.textContent = formatted + '%';
+                    liquidMega.style.width = Math.min(100, (p2 / target) * 100) + '%';
+                  }
+                }, 38);
+              }, 1100);
+            }, 600);
+          }, 500);
+        }
+      }, 35);
+    }
+
+    // Copy answers button so she can send them back
+    document.getElementById('copyAnswersBtn').addEventListener('click', () => {
+      const text = answers.map((item, i) => `${i + 1}. ${item.q}\nAnswer: ${item.a}`).join('\n\n');
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('copyFeedback').textContent = "Copied! You can paste and send them back now 💕";
+      });
+    });
+  </script>
+</body>
+</html>
